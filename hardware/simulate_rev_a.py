@@ -70,6 +70,15 @@ for dev,cmd,nbytes in [("SD","CMD17_READ_BLOCK",512),("TFT","CASET_RASET_RAMWR_R
 verify("spi_order", [x["device"] for x in spi]==["SD","TFT"],
        "Asset read completes before display framebuffer transfer.")
 
+# Reconfigure the shared SPI clock per device. This is a theoretical throughput estimate.
+tft_frame_bytes=240*160*2
+tft_clock_hz=40_000_000
+sd_clock_hz=20_000_000
+frame_transfer_ms=tft_frame_bytes*8/tft_clock_hz*1000
+frame_budget_30fps_ms=1000/30
+verify("tft_frame_bandwidth", frame_transfer_ms<frame_budget_30fps_ms,
+       f"RGB565 240x160 transfer is {frame_transfer_ms:.2f} ms theoretical at 40 MHz, below 33.33 ms 30-fps budget; excludes overhead.")
+
 # I2S uses three separate signals into mono class-D amplifier.
 i2s={"bclk_gpio":39,"ws_gpio":40,"dout_gpio":41,"sample_rate_hz":22050,"sample":12000}
 verify("i2s_distinct", len({39,40,41})==3,
@@ -83,7 +92,7 @@ report={
  "gpio_map":GPIO,
  "checks_passed":sum(c["passed"] for c in checks),"checks_total":len(checks),
  "checks":checks,"simulated_pressed_buttons":sorted(scanned),
- "stick_adc_millivolts":adc_mv,"spi_transactions":spi,"i2s":i2s,
+ "stick_adc_millivolts":adc_mv,"spi_transactions":spi,"tft_clock_hz":tft_clock_hz,"sd_clock_hz":sd_clock_hz,"theoretical_tft_frame_transfer_ms":round(frame_transfer_ms,2),"i2s":i2s,
  "limitations":[
   "No electrical schematic or routed PCB exists yet; this verifies logical signal assignment only.",
   "Power supply, charger, protection, USB ESD, display backlight and audio amplifier need component-level analysis.",
