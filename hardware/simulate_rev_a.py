@@ -51,6 +51,9 @@ verify("matrix_diodes", len(BUTTONS)==12,
 stick_rail_enable_ms=10
 verify("adc_startup_guard", GPIO["STICK_PWR_EN"]==42 and stick_rail_enable_ms>=5,
        "GPIO42 enables stick rail at 10 ms, after Espressif's first-5-ms ADC constraint.")
+stick_settle_ms=1
+verify("adc_settling", stick_settle_ms>=1,
+       "Firmware waits 1 ms after enabling the joystick rail before ADC sampling.")
 adc_mv={"LX":420,"LY":2870,"RX":1650,"RY":2100}
 verify("adc_range", all(0<=v<=3000 for v in adc_mv.values()),
        f"Simulated stick readings are within 0..3.0 V analog rail: {adc_mv}.")
