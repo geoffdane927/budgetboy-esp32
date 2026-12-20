@@ -107,3 +107,11 @@ A behavioural routing test is in `hardware/simulate_rev_a.py`, with output in `h
 - Check antenna keepout, return-current paths, USB routing, battery/charger thermal limits and regulator load-step response.
 - Confirm display reset/backlight electrical details against the exact panel.
 - Build prototype and benchmark SPI display throughput and Driv3r-style rendering before claiming frame-rate targets.
+
+
+## Primary references
+
+- [Espressif ESP32-S3-WROOM-1 / WROOM-1U datasheet](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) — module pinout, module pad names and antenna keepout.
+- [Espressif ESP32-S3 GPIO guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html) — GPIO availability and ADC-capable pins.
+- [Espressif ESP32-S3 hardware design guidelines](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html) — ADC startup voltage condition and schematic review guidance.
+- [ST7789 2.0-inch module example datasheet](https://surenoo.tech/download/05_SSP/SSP0200A-240320.pdf) — example interface only; not a frozen procurement part.
