@@ -70,7 +70,7 @@ This is a proposed topology; choose the exact MOSFET/LDO and verify leakage, sta
 
 ## Shared SPI bus behaviour
 
-TFT and SD share SCLK/MOSI/MISO. TFT uses CS GPIO14 and D/C GPIO15. SD uses CS GPIO18. Only one CS may be low at a time. TFT MISO is not connected if the selected display module does not need readback. Add local decoupling and short bus branches. Firmware must finish an SD transaction and release SD_CS_N before selecting TFT_CS_N, and vice versa.
+TFT and SD share SCLK/MOSI/MISO. TFT uses CS GPIO14 and D/C GPIO15. SD uses CS GPIO18. Only one CS may be low at a time. TFT MISO is not connected if the selected display module does not need readback. Add local decoupling and short bus branches. Firmware must finish an SD transaction and release SD_CS_N before selecting TFT_CS_N, and vice versa. Reconfigure the SPI clock per device: initial target 20 MHz for SD and 40 MHz for TFT, subject to the exact card and display module specifications. The behavioral model estimates a 240x160 RGB565 full-frame transfer at 40 MHz as 15.36 ms (theoretical, no command/driver overhead); this leaves room inside a 33.33 ms 30-fps budget but does not prove real frame rate.
 
 ## Display reset/backlight
 
