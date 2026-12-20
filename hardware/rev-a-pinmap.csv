@@ -1,0 +1,26 @@
+signal,gpio,destination,notes
+SPI_SCLK,12,TFT+microSD,Shared clock
+SPI_MOSI,11,TFT+microSD,Shared controller-to-device data
+SPI_MISO,13,microSD,Display readback not connected
+TFT_CS_N,14,ST7789,Active low
+TFT_D_C,15,ST7789,Command/data
+SD_CS_N,18,microSD,Active low
+MATRIX_ROW0,6,Button matrix,Drive selected row low
+MATRIX_ROW1,7,Button matrix,Drive selected row low
+MATRIX_ROW2,8,Button matrix,Drive selected row low
+MATRIX_ROW3,9,Button matrix,Drive selected row low
+MATRIX_COL0,10,Button matrix,Input with pull-up
+MATRIX_COL1,21,Button matrix,Input with pull-up
+MATRIX_COL2,38,Button matrix,Input with pull-up
+STICK_LX,1,Left analog stick,ADC1_CH0
+STICK_LY,2,Left analog stick,ADC1_CH1
+STICK_RX,4,Right analog stick,ADC1_CH3
+STICK_RY,5,Right analog stick,ADC1_CH4
+I2S_BCLK,39,Mono audio amplifier,Audio bit clock
+I2S_WS,40,Mono audio amplifier,Word select
+I2S_DOUT,41,Mono audio amplifier,Audio data
+STICK_PWR_EN,42,Joystick high-side PMOS,Enable after 10ms startup delay
+USB_D-,19,USB-C,Native USB D-
+USB_D+,20,USB-C,Native USB D+
+UART0_TXD,module pad,Debug test pad,Dedicated U0TXD pad
+UART0_RXD,module pad,Debug test pad,Dedicated U0RXD pad
