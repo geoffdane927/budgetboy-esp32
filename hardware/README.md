@@ -3,7 +3,7 @@
 Rev A electrical design baseline: ESP32-S3-WROOM-1-N8R8, 2.0-inch SPI TFT, microSD, 4x3 diode button matrix, two ADC1 analog sticks, mono I2S audio and single-cell LiPo.
 
 - [rev-a-electrical-design.md](rev-a-electrical-design.md): corrected module GPIO map, circuit topology and layout rules.
-- [rev-a-pinmap.csv](rev-a-pinmap.csv): machine-readable signal assignment.
+- [rev-a-pinmap.csv](rev-a-pinmap.csv): machine-readable signal assignment.\n- [gameplay-signal-flow.md](gameplay-signal-flow.md): gameplay signal diagram and frame-transfer estimate.
 - [simulate_rev_a.py](simulate_rev_a.py): behavioural signal-routing test.
 - [simulation-report.json](simulation-report.json): recorded test result and limitations.
 
