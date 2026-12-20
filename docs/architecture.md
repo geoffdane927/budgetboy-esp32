@@ -1,34 +1,50 @@
-# Hardware architecture
+# BudgetBoy Rev A architecture — cost-first GBA-style handheld
 
-## Recommended first-revision topology
+## Architecture decision
 
-Use an ESP32-P4-WIFI6-M-class module platform rather than routing the bare P4 and high-speed memory on revision A. This module class is advertised with 32 MB PSRAM and 32 MB NOR flash; an ESP32-C6 provides wireless connectivity. The P4 is the game processor; the C6 is not a second game CPU.
+Replace the former ESP32-P4/C6 architecture with a single **ESP32-S3-WROOM-1-N8R8** module (8 MB flash, 8 MB PSRAM). The ESP32-S3 is the lower-cost practical target for a custom GBA-style homebrew handheld. No separate wireless coprocessor, eMMC or 64 MB asset flash is used in Rev A.
 
-### Memory map
-- Module onboard NOR: firmware and boot chain. Do not assume it is freely interchangeable with external flash.
-- 32 MB PSRAM: working memory, framebuffers, textures and geometry.
-- External 64 MB SPI NOR: asset cache and game resources on a dedicated SPI host after pin and bus validation.
-- 4 GB eMMC: game packages and saves, connected to P4 SDMMC 4-bit interface.
-- FAT32 game partition capped to 1 GiB if the requested 1 GB library limit is retained; remaining capacity for saves and metadata.
+The ESP32-S3 is not a GBA CPU and this is not a GBA emulator specification. The product target is a native game runtime for GBA-like 2D games and selected low-poly 3D effects.
 
-## Boot and USB behaviour
-1. Sample START at reset using a pulled-up GPIO.
-2. If START is held, enter game manager.
-3. Otherwise boot shell / last-selected game.
-4. Game manager indexes .bboy packages on eMMC.
-5. USB transfer mode unmounts local filesystem and exposes the game partition as USB MSC.
-6. After host eject/disconnect, firmware remounts, validates and indexes files.
+## Memory and storage
 
-Never mount the same FAT filesystem locally and on the host simultaneously. Provide a safe-eject screen.
+- Module flash: firmware and runtime assets.
+- Module PSRAM: framebuffers, texture cache, geometry and game working memory.
+- microSD: removable game library and saves; package format `.bboy`.
+- No eMMC, no external 64 MB NOR in Rev A.
+- USB-C connection supports firmware flashing and PC file transfer. USB mass-storage exposure is a firmware feature and must not mount the same filesystem on the console and host simultaneously.
 
-## Display
-Use a 2.8-inch 240x320 ST7789V2 IPS panel as the cost-sensitive first revision. Freeze the exact manufacturer part number and obtain its drawing before selecting the FPC connector. A generic controller-compatible description is not a procurement specification.
+## Display and controls
 
-## 3D expectations
-The P4 is a stronger platform than RP2040/S3, but is not a PlayStation-compatible GPU. Software must implement geometry, depth, texture sampling and game runtime. Describe the goal as PS1-inspired low-poly homebrew, not guaranteed PS1 emulation.
+- 2.0-inch 240x320 SPI TFT target, rotated to landscape; game viewport target 240x160 logical pixels.
+- D-pad, ABXY, Start, Select, L/R.
+- Two low-cost 2-axis analog sticks retained.
+- No analog triggers in Rev A; shoulder buttons are digital.
+- Mono speaker output.
 
-## Expansion connector
-Provide keyed 2x10, 2.00 mm connector with 3V3, optional fused VBAT, USB 5V input (not driven outward unless enabled), four grounds, UART TX/RX, I2C SDA/SCL, SPI SCK/MOSI/MISO/CS, four GPIO/interrupt pins, RESET and ID/detect. Exact pin assignment must be captured in schematic and firmware header. Not hot-plug safe by default.
+## Compute/performance target
 
-## Power and safety
-Single-cell protected Li-ion/LiPo; charger with power-path management; separate regulated rails for compute, display/backlight and audio as needed; USB-C CC and ESD protection; battery NTC; reverse-current and brownout analysis. Never connect raw battery voltage directly to 3V3 peripherals.
+Use DMA-driven SPI display updates, double buffering in PSRAM where practical, sprite/tile renderer, palette support, scrolling tilemaps, affine transforms and fixed-point software polygon routines. The first 3D benchmark should be a Driv3r-inspired low-resolution driving demo, not a claim of running the original GBA game or arbitrary GBA ROMs. Target frame rate is to be measured after the first assembled prototype.
+
+## Power
+
+Protected single-cell LiPo with USB-C charging. The final charger must support safe operation while plugged in (power-path/load-sharing) or firmware/hardware must explicitly prevent simultaneous charging and high-load play. The 3.3V regulator must tolerate ESP32-S3 current transients even if Wi-Fi is disabled during gameplay. Battery protection, thermal behavior, USB-C CC resistors, ESD and brownout behavior are mandatory design checks.
+
+## USB storage safety
+
+The same microSD FAT filesystem must never be mounted by the console and PC simultaneously. Before USB MSC ownership, unmount and flush it locally. On safe eject/disconnect, remount, validate and rescan.
+
+## PCB direction
+
+- Two-layer PCB to reduce cost.
+- Target envelope 125 x 65 mm, pending mechanical placement.
+- ESP32 module antenna at an unobstructed board edge with datasheet keepout.
+- SPI display and microSD share SCLK/MOSI/MISO, with separate chip selects.
+- Separate quiet ADC routing for the two analog sticks.
+- USB-C, ESD and power input grouped at bottom edge.
+- Mono class-D amplifier kept away from ADC and RF regions.
+- Proposed GPIO table and schematic block list: [hardware/rev-a-electrical-design.md](../hardware/rev-a-electrical-design.md).
+
+## Release gates
+
+No fabrication release until exact orderable part numbers are frozen, GPIO mapping is checked against the exact module datasheet, schematic and PCB pass ERC/DRC, USB/battery/thermal/antenna design is reviewed, enclosure fit is verified, and a prototype has been tested.
