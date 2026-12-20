@@ -1,120 +1,40 @@
 {
   "simulation_type": "behavioural GPIO/bus routing; not SPICE, signal-integrity, power-integrity, RF, thermal or KiCad ERC/DRC",
   "module": "ESP32-S3-WROOM-1-N8R8 (exact orderable MPN/revision must be frozen)",
+  "gpio_map": {
+    "SPI_SCLK": 12, "SPI_MOSI": 11, "SPI_MISO": 13,
+    "TFT_CS_N": 14, "TFT_D_C": 15, "SD_CS_N": 18,
+    "MATRIX_ROW0": 6, "MATRIX_ROW1": 7, "MATRIX_ROW2": 8, "MATRIX_ROW3": 9,
+    "MATRIX_COL0": 10, "MATRIX_COL1": 21, "MATRIX_COL2": 38,
+    "STICK_LX": 1, "STICK_LY": 2, "STICK_RX": 4, "STICK_RY": 5,
+    "I2S_BCLK": 39, "I2S_WS": 40, "I2S_DOUT": 41,
+    "STICK_PWR_EN": 42, "USB_D-": 19, "USB_D+": 20
+  },
   "checks_passed": 14,
   "checks_total": 14,
   "checks": [
-    [
-      "module_gpio_availability",
-      true,
-      "All mapped GPIOs are exposed by ESP32-S3-WROOM-1 module."
-    ],
-    [
-      "strapping_pin_safety",
-      true,
-      "GPIO0/3/45/46 are not used."
-    ],
-    [
-      "unique_gpio_assignment",
-      true,
-      "No GPIO is assigned to two independent signals."
-    ],
-    [
-      "native_usb",
-      true,
-      "Native USB D-/D+ use GPIO19/GPIO20."
-    ],
-    [
-      "adc1_channels",
-      true,
-      "Both sticks use ADC1-capable GPIO1/2/4/5."
-    ],
-    [
-      "matrix_scan",
-      true,
-      "Pressed A, RIGHT, START -> read A, RIGHT, START."
-    ],
-    [
-      "matrix_diodes",
-      true,
-      "12 one-way switch diodes (anode at column, cathode at row) prevent ghost paths."
-    ],
-    [
-      "adc_startup_guard",
-      true,
-      "GPIO42 enables stick rail at 10 ms, after Espressif's first-5-ms ADC constraint."
-    ],
-    [
-      "adc_range",
-      true,
-      "Simulated stick readings are within 0..3.0 V analog rail."
-    ],
-    [
-      "spi_cs_exclusive_SD",
-      true,
-      "SD selected alone; TFT chip select stays high."
-    ],
-    [
-      "spi_cs_exclusive_TFT",
-      true,
-      "TFT selected alone; SD chip select stays high."
-    ],
-    [
-      "spi_order",
-      true,
-      "Asset read completes before display framebuffer transfer."
-    ],
-    [
-      "i2s_distinct",
-      true,
-      "I2S BCLK, WS and DOUT have separate GPIOs 39/40/41."
-    ],
-    [
-      "end_to_end_gameplay",
-      true,
-      "Input -> game logic -> SD asset read -> TFT frame -> I2S audio paths active."
-    ]
+    {"name":"module_gpio_availability","passed":true,"detail":"All mapped GPIOs are exposed by ESP32-S3-WROOM-1 module."},
+    {"name":"strapping_pin_safety","passed":true,"detail":"GPIO0/3/45/46 are not used."},
+    {"name":"unique_gpio_assignment","passed":true,"detail":"No GPIO is assigned to two independent signals."},
+    {"name":"native_usb","passed":true,"detail":"Native USB D-/D+ use GPIO19/GPIO20."},
+    {"name":"adc1_channels","passed":true,"detail":"Both sticks use ADC1-capable GPIO1/2/4/5."},
+    {"name":"matrix_scan","passed":true,"detail":"Pressed RIGHT, A, START -> read RIGHT, A, START."},
+    {"name":"matrix_diodes","passed":true,"detail":"12 one-way switch diodes (anode at column, cathode at row) prevent ghost paths."},
+    {"name":"adc_startup_guard","passed":true,"detail":"GPIO42 enables stick rail at 10 ms, after Espressif's first-5-ms ADC constraint."},
+    {"name":"adc_range","passed":true,"detail":"Simulated stick readings are within 0..3.0 V analog rail."},
+    {"name":"spi_cs_exclusive_SD","passed":true,"detail":"SD selected alone; TFT chip select stays high."},
+    {"name":"spi_cs_exclusive_TFT","passed":true,"detail":"TFT selected alone; SD chip select stays high."},
+    {"name":"spi_order","passed":true,"detail":"Asset read completes before display framebuffer transfer."},
+    {"name":"i2s_distinct","passed":true,"detail":"I2S BCLK, WS and DOUT have separate GPIOs 39/40/41."},
+    {"name":"end_to_end_gameplay","passed":true,"detail":"Input -> game logic -> SD asset read -> TFT frame -> I2S audio paths active."}
   ],
-  "simulated_pressed_buttons": [
-    "A",
-    "RIGHT",
-    "START"
-  ],
-  "stick_adc_millivolts": {
-    "LX": 420,
-    "LY": 2870,
-    "RX": 1650,
-    "RY": 2100
-  },
+  "simulated_pressed_buttons": ["A","RIGHT","START"],
+  "stick_adc_millivolts": {"LX":420,"LY":2870,"RX":1650,"RY":2100},
   "spi_transactions": [
-    {
-      "device": "SD",
-      "command": "CMD17_READ_BLOCK",
-      "bytes": 512,
-      "sclk_gpio": 12,
-      "mosi_gpio": 11,
-      "miso_gpio": 13,
-      "sd_cs_low": true,
-      "tft_cs_low": false
-    },
-    {
-      "device": "TFT",
-      "command": "CASET_RASET_RAMWR_RGB565",
-      "bytes": 76800,
-      "sclk_gpio": 12,
-      "mosi_gpio": 11,
-      "miso_gpio": 13,
-      "sd_cs_low": false,
-      "tft_cs_low": true
-    }
+    {"device":"SD","command":"CMD17_READ_BLOCK","bytes":512,"sclk_gpio":12,"mosi_gpio":11,"miso_gpio":13,"sd_cs_low":true,"tft_cs_low":false},
+    {"device":"TFT","command":"CASET_RASET_RAMWR_RGB565","bytes":76800,"sclk_gpio":12,"mosi_gpio":11,"miso_gpio":13,"sd_cs_low":false,"tft_cs_low":true}
   ],
-  "i2s": {
-    "bclk_gpio": 39,
-    "ws_gpio": 40,
-    "dout_gpio": 41,
-    "sample_rate_hz": 22050,
-    "sample": 12000
-  },
+  "i2s": {"bclk_gpio":39,"ws_gpio":40,"dout_gpio":41,"sample_rate_hz":22050,"sample":12000},
   "limitations": [
     "No electrical schematic or routed PCB exists yet; this verifies logical signal assignment only.",
     "Power supply, charger, protection, USB ESD, display backlight and audio amplifier need component-level analysis.",
