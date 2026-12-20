@@ -1,23 +1,37 @@
-# Manufacturing cost estimate (CAD)
+# BudgetBoy Rev A cost target (CAD)
 
-Planning estimates only, not supplier quotations. Assumes a custom four-layer carrier PCB, ESP32-P4/C6 module, 32 MB PSRAM on module, external 64 MB SPI NOR, 4 GB eMMC, 2.8-inch IPS display, dual analog sticks, buttons, 2,000 mAh protected LiPo, USB-C, audio and basic enclosure.
+The former P4 design exceeded the CAD $50 target and is superseded. Rev A is a DIY-assembled ESP32-S3 design with microSD, a small SPI display and a two-layer PCB.
 
-| Cost item | 10 units | 100 units | 1,000 units |
-|---|---:|---:|---:|
-| P4/C6 compute module | $28–42 | $22–32 | $18–27 |
-| External NOR + eMMC | $7–13 | $5–9 | $3.50–7 |
-| IPS display + FPC | $8–15 | $5–9 | $3.50–7 |
-| Controls | $6–10 | $4–7 | $3–5 |
-| Power, charger, USB and protection | $6–10 | $4–7 | $3–5 |
-| Audio and connectors | $3–6 | $2–4 | $1.50–3 |
-| Four-layer PCB | $8–15 | $3–6 | $1.80–3.50 |
-| SMT assembly and test | $12–22 | $6–12 | $3.50–7 |
-| Battery | $7–12 | $5–8 | $3.50–6 |
-| Enclosure and mechanical parts | $8–16 | $5–10 | $3–7 |
-| TOTAL | $93–161 | $61–104 | $41–70 |
+## Target BOM
 
-Budget around CAD $110–150 per assembled unit for a 10-unit pilot, before freight, tax, tooling, certification and engineering. At 100 units, plan around CAD $70–95. A sub-$50 target is not credible for this higher-performance build with display, battery, eMMC, dual sticks and enclosure.
+| Item | Target CAD |
+|---|---:|
+| ESP32-S3-WROOM-1-N8R8 module | $5.00 |
+| 2.0-inch SPI TFT | $5.00 |
+| Two-layer PCB (small-batch share) | $5.00 |
+| microSD socket | $0.80 |
+| Buttons, D-pad contacts and two analog sticks | $4.50 |
+| Protected 1-cell LiPo | $6.00 |
+| Charger, power-path and 3.3V regulation | $4.00 |
+| USB-C, ESD and connectors | $2.00 |
+| Mono audio amplifier and speaker | $1.50 |
+| Passives, switches and test pads | $2.20 |
+| Simple 3D-printed enclosure / hardware allowance | $4.00 |
+| **Target total** | **$40.00** |
 
-Price anchors: Waveshare ESP32-P4-WIFI6 board advertised from US$13.99 depending on option; RONBO 2.8-inch 240x320 IPS panel listed at US$3.20, with 100+ pricing US$2.90 and 1,000+ US$2.70. Branded displays can be much more expensive. Prices change and exclude freight, duty and yield.
+This is an aggressive engineering target, not a supplier quote. It excludes shipping, tax, assembly labor, development tools, stencil/setup fees, certification, yield loss and replacement parts. A one-off assembled unit is unlikely to land below CAD $50 after shipping and taxes. The target is most plausible with DIY soldering, economical display/module sourcing and a small batch of PCBs.
 
-Excludes NRE, stencil/setup, injection-mold tooling, certification, freight, customs, tax, distributor margin, yield loss, warranty and test fixtures. Obtain quotes against a frozen BOM and Gerber package.
+## Cost controls
+
+- ESP32-S3 module with flash and PSRAM integrated; do not use bare-chip RF design for Rev A.
+- No P4, C6, eMMC or external 64 MB NOR.
+- Two-layer board.
+- SPI display instead of RGB/parallel display.
+- microSD instead of soldered mass storage.
+- Digital L/R shoulder buttons; omit analog triggers.
+- Mono audio.
+- Keep the 2-axis analog sticks only if sourcing supports the budget; they can be replaced with optional unpopulated footprints if cost or layout becomes problematic.
+
+## Performance trade-off
+
+This cost target supports a native ESP32-S3 game console, not a guaranteed full-speed GBA emulator. GBA-style 2D and selected low-poly 3D homebrew are the target. Driv3r-inspired driving graphics must be validated with a real prototype.
