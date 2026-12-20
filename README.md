@@ -20,7 +20,7 @@ Rev A uses a single ESP32-S3-WROOM-1-N8R8 module, SPI display and microSD to tar
 
 The corrected GPIO map uses only pins exposed by the selected WROOM-1 module. It avoids GPIO0/3/45/46 strapping pins and reserves GPIO19/20 for native USB. GPIO47/48 from the earlier draft have been removed. See [hardware/rev-a-electrical-design.md](hardware/rev-a-electrical-design.md) and [hardware/rev-a-pinmap.csv](hardware/rev-a-pinmap.csv).
 
-A behavioural test script and its output are in [hardware/simulate_rev_a.py](hardware/simulate_rev_a.py) and [hardware/simulation-report.json](hardware/simulation-report.json). The test covers matrix scanning, ADC startup gating, SPI chip-select exclusivity, USB pins, I2S lines and an end-to-end simulated gameplay frame. It is not SPICE or PCB ERC/DRC.
+The signal route is diagrammed in [hardware/gameplay-signal-flow.md](hardware/gameplay-signal-flow.md). A behavioural test script and its output are in [hardware/simulate_rev_a.py](hardware/simulate_rev_a.py) and [hardware/simulation-report.json](hardware/simulation-report.json). The test covers matrix scanning, ADC startup gating, SPI chip-select exclusivity, USB pins, I2S lines and an end-to-end simulated gameplay frame. It is not SPICE or PCB ERC/DRC.
 
 ## Performance target
 
