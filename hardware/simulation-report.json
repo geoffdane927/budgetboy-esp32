@@ -26,8 +26,8 @@
     "USB_D-": 19,
     "USB_D+": 20
   },
-  "checks_passed": 15,
-  "checks_total": 15,
+  "checks_passed": 16,
+  "checks_total": 16,
   "checks": [
     {
       "name": "module_gpio_availability",
@@ -103,6 +103,11 @@
       "name": "adc_settling",
       "passed": true,
       "detail": "Firmware waits 1 ms after enabling the joystick rail before ADC sampling."
+    },
+    {
+      "name": "tft_frame_bandwidth",
+      "passed": true,
+      "detail": "RGB565 240x160 transfer is 15.36 ms theoretical at 40 MHz, below 33.33 ms 30-fps budget; excludes overhead."
     }
   ],
   "simulated_pressed_buttons": [
@@ -151,5 +156,8 @@
     "SPI throughput and Driv3r-style frame rate are not simulated; test on hardware.",
     "Display reset uses an RC power-on reset only if the selected panel supports it; verify exact panel timing.",
     "The display module must include backlight current limiting, or a calculated LED driver must be added."
-  ]
+  ],
+  "tft_clock_hz": 40000000,
+  "sd_clock_hz": 20000000,
+  "theoretical_tft_frame_transfer_ms": 15.36
 }
