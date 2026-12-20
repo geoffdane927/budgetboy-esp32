@@ -36,9 +36,9 @@ GPIO assignment is a design proposal and must be checked against the exact ESP32
 | Audio data / PWM | 48 | Confirm peripheral route and board noise |
 | UART0 TX/RX test pads | 43, 44 | Programming/debug fallback |
 | Native USB D-/D+ | 19, 20 | USB-C data; ESD protection |
-| Battery ADC | 3 | Divider to ADC; validate boot strap interaction before use |
+| Battery status | — | Read charger STAT output if supported; omit ADC divider/fuel gauge in Rev A to save cost and avoid a strapping-pin conflict |
 
-Unused pins remain available for expansion/test pads. Do not connect external loads to module GPIOs without checking drive limits. Add series resistors where signal integrity or edge control warrants them.
+GPIO3 is intentionally left unused because it is a strapping pin; do not attach the battery divider to it. Unused pins remain available for expansion/test pads. Do not connect external loads to module GPIOs without checking drive limits. Add series resistors where signal integrity or edge control warrants them.
 
 ## Schematic blocks to capture
 
