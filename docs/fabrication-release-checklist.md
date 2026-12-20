@@ -4,23 +4,23 @@
 
 ## Architecture and pinout
 
-- [ ] Exact ESP32-S3-WROOM-1-N8R8 orderable MPN, revision and footprint frozen.
-- [x] Removed invalid GPIO47/48 assignments; GPIO map now uses module-exposed pins only.
+- [x] Removed invalid GPIO47/48 assignments; GPIO map uses module-exposed pins only.
 - [x] GPIO0/3/45/46 strapping pins left unused.
 - [x] Native USB reserved on GPIO19/20.
-- [x] Button matrix, ADC1 stick channels, SPI bus and I2S signal allocation behaviorally checked.
+- [x] Button matrix, ADC1 stick channels, SPI bus and I2S allocation behaviorally checked.
 - [ ] Verify every module pad number and GPIO against the exact purchased module datasheet/land pattern.
-- [ ] Decide whether GPIO39–42 are used as ordinary GPIO/I2S with USB-JTAG debug, and document debug configuration.
+- [ ] Document GPIO39–42 pad-JTAG conflict and USB-JTAG debug configuration.
 
 ## Parts to freeze
 
 - [ ] Exact ST7789 display module/FPC drawing, reset timing and backlight current-limiting arrangement.
 - [ ] microSD socket footprint, card-detect option, ESD and pull-up requirements.
-- [ ] Exact analog-stick MPN, potentiometer resistance, mechanical dimensions and supply current.
-- [ ] Stick 3.0V LDO, high-side P-MOSFET, gate pull-up and ADC input RC network.
+- [ ] Exact analog-stick MPN, potentiometer resistance, dimensions and current.
+- [ ] 3.0V stick LDO, high-side P-MOSFET, gate pull-up and ADC input RC network.
 - [ ] Exact I2S mono amplifier and speaker impedance/power.
-- [ ] Battery cell, protection, charger/power-path and USB-C connector.
-- [ ] 3.3V regulator sized for ESP32-S3 peak current plus display/audio load; verify dropout, transient response and thermal rise.
+- [ ] BQ24074 charger package and programmed USB/charge current; validate thermal pad and NTC network.
+- [ ] TPS63070 buck-boost package, inductor, capacitors, feedback and 3.3V output performance.
+- [ ] Protected 1S LiPo with 10k NTC and adequate continuous discharge rating.
 - [ ] USB-C CC resistors, VBUS protection and low-capacitance USB ESD protection.
 - [ ] Exact passive values and all footprints.
 
@@ -33,15 +33,16 @@
 - [ ] ESP32 antenna keepout follows module datasheet; no battery/display flex/copper/metal in the keepout.
 - [ ] USB differential pair, SPI return paths, ground plane and high-current power paths reviewed.
 - [ ] ADC analog traces separated from switching regulator, backlight and class-D speaker currents.
-- [ ] Thermal and peak-current budgets simulated or measured.
+- [ ] TPS63070 load-step, inductor saturation, loop layout and thermal budget checked.
+- [ ] BQ24074 input current, charge current, battery NTC and linear thermal dissipation checked.
 - [ ] Display reset RC pulse and backlight current checked against exact display documentation.
-- [ ] Battery charging and simultaneous-play behavior validated; no unsafe cell charging arrangement.
+- [ ] Battery charging and system power-path behavior validated.
 
 ## Simulation and first article
 
-- [x] Behavioural gameplay signal test passes 16/16 checks (matrix, ADC startup, SPI CS exclusivity, USB and I2S mapping).
+- [x] Behavioral gameplay signal test passes 16/16 checks (matrix, ADC startup/settling, SPI CS exclusivity, USB/I2S mapping and theoretical TFT transfer budget).
 - [ ] Run KiCad ERC/DRC on the actual schematic/PCB.
-- [ ] Run SPICE or equivalent component-level checks for power, charger and analog startup.
+- [ ] Run SPICE or equivalent component-level checks for power, charger, load steps and analog startup.
 - [ ] Inspect Gerbers/drills in an independent CAM viewer.
 - [ ] Generate BOM, centroid and assembly drawing from the same PCB revision.
 - [ ] First prototype powers up without abnormal current or heating.
