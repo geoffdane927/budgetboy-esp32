@@ -39,7 +39,7 @@
 
 ## Simulation and first article
 
-- [x] Behavioural gameplay signal test passes 14/14 checks (matrix, ADC startup, SPI CS exclusivity, USB and I2S mapping).
+- [x] Behavioural gameplay signal test passes 16/16 checks (matrix, ADC startup, SPI CS exclusivity, USB and I2S mapping).
 - [ ] Run KiCad ERC/DRC on the actual schematic/PCB.
 - [ ] Run SPICE or equivalent component-level checks for power, charger and analog startup.
 - [ ] Inspect Gerbers/drills in an independent CAM viewer.
