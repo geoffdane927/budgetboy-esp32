@@ -22,21 +22,21 @@ Use one **ESP32-S3-WROOM-1-N8R8** module (8 MB flash, 8 MB PSRAM). No P4, C6, eM
 
 - Shared SPI: GPIO12 SCLK, GPIO11 MOSI, GPIO13 MISO; TFT CS GPIO14 and D/C GPIO15; microSD CS GPIO18.
 - Button matrix: rows GPIO6–9, columns GPIO10/21/38. Each key has a diode, anode at column and cathode at row.
-- Analog sticks: GPIO1/2/4/5 (ADC1). Their 3.0V rail is held off during reset and enabled by GPIO42 after a 10 ms firmware delay; add 100k pulldowns to keep ADC pins low while unpowered.
+- Analog sticks: GPIO1/2/4/5 (ADC1). Their 3.0V rail is held off during reset and enabled by GPIO42 after a 10 ms firmware delay; wait 1 ms for settling before sampling.
 - Mono I2S: GPIO39 BCLK, GPIO40 WS, GPIO41 DOUT.
 - Native USB: GPIO19 D-, GPIO20 D+.
 - UART0 debug pads use dedicated U0TXD/U0RXD module pads.
 - GPIO0/3/45/46 are unused strapping pins. GPIO47/48 are not exposed on the selected WROOM-1 module and are not used.
 
-The complete table and caveats are in [hardware/rev-a-electrical-design.md](../hardware/rev-a-electrical-design.md). Behavioural routing tests are in [hardware/simulate_rev_a.py](../hardware/simulate_rev_a.py).
+Complete table: [hardware/rev-a-electrical-design.md](../hardware/rev-a-electrical-design.md). Power topology: [hardware/rev-a-power-design.md](../hardware/rev-a-power-design.md). Signal flow: [hardware/gameplay-signal-flow.md](../hardware/gameplay-signal-flow.md). Behavioral tests: [hardware/simulate_rev_a.py](../hardware/simulate_rev_a.py).
 
 ## Compute/performance target
 
 Use DMA-driven SPI display updates, PSRAM framebuffers, sprite/tile renderer, palette support, scrolling tilemaps, affine transforms and fixed-point software polygon routines. The first 3D benchmark is a Driv3r-inspired low-resolution driving demo. Frame rate and display throughput must be measured on the assembled prototype.
 
-## Power and analog startup
+## Power
 
-Use a protected single-cell LiPo, USB-C charger with suitable power-path behavior, and a 3.3V regulator sized for peak load. Exact charger and regulator MPNs are not selected. Joystick potentiometers use a quiet 3.0V rail; a high-side P-MOSFET holds them off during reset to satisfy the ESP32-S3 ADC startup input constraint, then GPIO42 enables them after 10 ms. Verify analog settling and filtering on hardware.
+Candidate topology: BQ24074 single-cell charger with dynamic power-path management, TPS63070 3.3V buck-boost, a 3.0V analog LDO and GPIO42-controlled P-MOSFET for joystick power gating. This is not yet a frozen BOM. Espressif recommends at least 500mA at 3.3V for the ESP32-S3 alone; the display and audio require additional margin. Final design targets 1A continuous with higher transient headroom, subject to battery and thermal verification.
 
 ## USB storage safety
 
@@ -50,6 +50,7 @@ Never mount the same microSD filesystem locally and on the PC simultaneously. Be
 - Route analog stick wipers away from switching regulator and class-D audio currents.
 - USB-C, ESD and VBUS protection grouped at connector.
 - Exact display reset/backlight topology must be selected from a real panel datasheet.
+- Espressif recommends a four-layer layout, but permits two layers if the bottom is kept as a continuous ground plane with very few traces; the cost-driven two-layer choice needs careful review.
 
 ## Release gates
 
