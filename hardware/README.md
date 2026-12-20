@@ -1,14 +1,19 @@
 # Hardware source
 
-Rev A is now defined around an ESP32-S3-WROOM-1-N8R8 module, 2.0-inch SPI TFT, microSD, two analog sticks, digital controls, mono audio and a 1-cell LiPo supply. See [rev-a-electrical-design.md](rev-a-electrical-design.md) for the preliminary GPIO assignment, circuit blocks and layout rules.
+Rev A electrical design baseline: ESP32-S3-WROOM-1-N8R8, 2.0-inch SPI TFT, microSD, 4x3 diode button matrix, two ADC1 analog sticks, mono I2S audio and single-cell LiPo.
 
-**No routed KiCad PCB or fabrication files exist yet.** The former repository contained architecture documentation only, not an existing board to modify. The Rev A electrical design file is the baseline for creating the actual schematic and layout; it is not a manufacturing release.
+- [rev-a-electrical-design.md](rev-a-electrical-design.md): corrected module GPIO map, circuit topology and layout rules.
+- [rev-a-pinmap.csv](rev-a-pinmap.csv): machine-readable signal assignment.
+- [simulate_rev_a.py](simulate_rev_a.py): behavioural signal-routing test.
+- [simulation-report.json](simulation-report.json): recorded test result and limitations.
+
+**No KiCad schematic or routed PCB exists yet.** The repository began with architecture documents only. These files verify and document the proposed signal topology; they are not manufacturing data.
 
 Planned KiCad deliverables:
 - `BudgetBoy.kicad_pro`
 - `BudgetBoy.kicad_sch`
 - `BudgetBoy.kicad_pcb`
-- Fabrication Gerbers and drill files after ERC/DRC
+- Gerbers and drill files after ERC/DRC
 - BOM, pick-and-place and assembly drawing
 
-Board target: two layers, approximately 125 x 65 mm pending mechanical layout. The ESP32 module antenna keepout, USB-C ESD, battery charging/power-path, 3.3V peak current, analog stick filtering and thermal performance are mandatory design reviews.
+Board target: two layers, approximately 125 x 65 mm pending mechanical placement. The ESP32 antenna keepout, USB-C ESD, battery charger/power-path, regulator peak-current and thermal behavior, ADC startup, display reset/backlight and audio current returns must be reviewed before release.
